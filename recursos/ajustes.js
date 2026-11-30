@@ -9,30 +9,61 @@ window.GitaAjustes = (() => {
   const raiz = document.documentElement;
   raiz.classList.add('js');
 
+  /* Rótulos de las opciones según el idioma de la página (<html lang="en"> → inglés;
+     cualquier otro → español). Las claves (valores guardados) no cambian. */
+  const TXT = {
+    es: {
+      comic: 'Cómic',
+      nivel: { '1': 'Lectura', '2': 'Estudio', '3': 'Original' },
+      escritura: { iast: 'IAST', deva: 'Devanāgarī', ambas: 'Ambos' },
+      tema: { sistema: 'Sistema', light: 'Claro', sepia: 'Sepia', dark: 'Oscuro' },
+      interlineado: { compacto: 'Compacto', normal: 'Normal', amplio: 'Amplio' },
+      columna: { estrecha: 'Estrecha', normal: 'Normal', ancha: 'Ancha' },
+      panelAncho: { estrecho: 'Estrecho', normal: 'Normal', ancho: 'Ancho' },
+      siNo: { si: 'Sí', no: 'No' },
+    },
+    en: {
+      comic: 'Comic',
+      nivel: { '1': 'Reading', '2': 'Study', '3': 'Original' },
+      escritura: { iast: 'IAST', deva: 'Devanāgarī', ambas: 'Both' },
+      tema: { sistema: 'System', light: 'Light', sepia: 'Sepia', dark: 'Dark' },
+      interlineado: { compacto: 'Compact', normal: 'Normal', amplio: 'Wide' },
+      columna: { estrecha: 'Narrow', normal: 'Normal', ancha: 'Wide' },
+      panelAncho: { estrecho: 'Narrow', normal: 'Normal', ancho: 'Wide' },
+      siNo: { si: 'On', no: 'Off' },
+    },
+  };
+  const IDIOMA = raiz.lang === 'en' ? 'en' : 'es';
+  /** Rótulo de interfaz en el idioma de la página (con respaldo en español). */
+  const t = (clave, sub) => {
+    const tabla = TXT[IDIOMA][clave] !== undefined ? TXT[IDIOMA][clave] : TXT.es[clave];
+    return sub === undefined ? tabla : tabla[sub];
+  };
+
   const FUENTES = {
     gentium: { nombre: 'Gentium', pila: '"Gentium Book Plus", "Gentium Plus", "Noto Serif", Georgia, serif' },
     notoserif: { nombre: 'Noto Serif', pila: '"Noto Serif", "Gentium Book Plus", Georgia, serif' },
     palatino: { nombre: 'Palatino', pila: '"Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", P052, "Gentium Book Plus", serif' },
     sans: { nombre: 'Sans', pila: '"Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' },
     // Comic Relief (clon libre de Comic Sans) ampliada con las letras IAST: ver herramientas/fuente_comic.py
-    comic: { nombre: 'Cómic', pila: '"Comic Relief Gita", "Comic Sans MS", "Comic Neue", "Noto Sans", sans-serif' },
+    comic: { nombre: t('comic'), pila: '"Comic Relief Gita", "Comic Sans MS", "Comic Neue", "Noto Sans", sans-serif' },
   };
 
   // valor → [etiqueta, valor CSS]. El primero de cada lista NO es el defecto:
   // los defectos están en DEFECTO.
   const OPCIONES = {
-    nivel: { '1': 'Lectura', '2': 'Estudio', '3': 'Original' },
-    escritura: { iast: 'IAST', deva: 'Devanāgarī', ambas: 'Ambos' },
-    tema: { sistema: 'Sistema', light: 'Claro', sepia: 'Sepia', dark: 'Oscuro' },
+    nivel: t('nivel'),
+    escritura: t('escritura'),
+    tema: t('tema'),
     fuente: Object.fromEntries(Object.entries(FUENTES).map(([k, f]) => [k, f.nombre])),
     letra: ['0.98rem', '1.06rem', '1.15rem', '1.25rem', '1.36rem', '1.5rem'],
-    interlineado: { compacto: ['Compacto', '1.5'], normal: ['Normal', '1.65'], amplio: ['Amplio', '1.85'] },
-    columna: { estrecha: ['Estrecha', '32rem'], normal: ['Normal', '37rem'], ancha: ['Ancha', '45rem'] },
+    interlineado: { compacto: [t('interlineado', 'compacto'), '1.5'], normal: [t('interlineado', 'normal'), '1.65'], amplio: [t('interlineado', 'amplio'), '1.85'] },
+    columna: { estrecha: [t('columna', 'estrecha'), '32rem'], normal: [t('columna', 'normal'), '37rem'], ancha: [t('columna', 'ancha'), '45rem'] },
     panelFuente: Object.fromEntries(Object.entries(FUENTES).map(([k, f]) => [k, f.nombre])),
     panelLetra: ['0.86rem', '0.93rem', '1rem', '1.08rem', '1.17rem'],
-    panelAncho: { estrecho: ['Estrecho', 'min(26rem, 34vw)'], normal: ['Normal', 'min(31rem, 40vw)'], ancho: ['Ancho', 'min(38rem, 48vw)'] },
-    rojo: { si: 'Sí', no: 'No' },          // palabras de Kṛṣṇa en rojo
-    ensenanzas: { si: 'Sí', no: 'No' },    // fondo de color en las enseñanzas
+    panelAncho: { estrecho: [t('panelAncho', 'estrecho'), 'min(26rem, 34vw)'], normal: [t('panelAncho', 'normal'), 'min(31rem, 40vw)'], ancho: [t('panelAncho', 'ancho'), 'min(38rem, 48vw)'] },
+    rojo: t('siNo'),          // palabras de Kṛṣṇa en rojo
+    ensenanzas: t('siNo'),    // fondo de color en las enseñanzas
   };
 
   const DEFECTO = {
